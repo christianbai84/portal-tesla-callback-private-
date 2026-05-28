@@ -5,7 +5,7 @@ export default function Home() {
     process.env.NEXT_PUBLIC_TESLA_REDIRECT_URI ||
     "https://christianbai-tesla.vercel.app/callback"
   ).trim();
-  const scope = "openid offline_access vehicle_device_data";
+  const scope = "openid offline_access vehicle_device_data vehicle_location";
   const state = Math.random().toString(36).slice(2);
   const authorizeUrl =
     `https://auth.tesla.com/oauth2/v3/authorize` +
