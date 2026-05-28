@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   }
   const body = new URLSearchParams({
     grant_type: "refresh_token",
-    client_id: process.env.TESLA_CLIENT_ID || "",
+    client_id: (process.env.TESLA_CLIENT_ID || "").trim(),
     refresh_token: String(refresh_token),
   });
   try {

@@ -1,9 +1,10 @@
 // 랜딩 — Tesla OAuth 로 보내는 "Connect Tesla" 버튼만
 export default function Home() {
-  const clientId = process.env.NEXT_PUBLIC_TESLA_CLIENT_ID || "";
-  const redirectUri =
+  const clientId = (process.env.NEXT_PUBLIC_TESLA_CLIENT_ID || "").trim();
+  const redirectUri = (
     process.env.NEXT_PUBLIC_TESLA_REDIRECT_URI ||
-    "https://christianbai-tesla.vercel.app/callback";
+    "https://christianbai-tesla.vercel.app/callback"
+  ).trim();
   const scope = "openid offline_access vehicle_device_data";
   const state = Math.random().toString(36).slice(2);
   const authorizeUrl =

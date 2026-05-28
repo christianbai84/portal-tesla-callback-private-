@@ -13,11 +13,13 @@ export async function getServerSideProps({ query }) {
   const tokenUrl = "https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token";
   const body = new URLSearchParams({
     grant_type: "authorization_code",
-    client_id: process.env.TESLA_CLIENT_ID || "",
-    client_secret: process.env.TESLA_CLIENT_SECRET || "",
+    client_id: (process.env.TESLA_CLIENT_ID || "").trim(),
+    client_secret: (process.env.TESLA_CLIENT_SECRET || "").trim(),
     code: String(code),
-    redirect_uri: process.env.TESLA_REDIRECT_URI || "",
-    audience: process.env.TESLA_AUDIENCE || "https://fleet-api.prd.na.vn.cloud.tesla.com",
+    redirect_uri: (process.env.TESLA_REDIRECT_URI || "").trim(),
+    audience: (
+      process.env.TESLA_AUDIENCE || "https://fleet-api.prd.na.vn.cloud.tesla.com"
+    ).trim(),
   });
   try {
     const r = await fetch(tokenUrl, {
